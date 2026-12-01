@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,9 +21,33 @@ namespace shoes.Pages
     /// </summary>
     public partial class OrderPage : Page
     {
+        public ObservableCollection<Order> Orders { get; set; }
+        MainWindow MainWindow = Application.Current.MainWindow as MainWindow;
         public OrderPage()
         {
             InitializeComponent();
+            load();
+            loadMenu();
+        }
+        private void load()
+        {
+            Orders = new ObservableCollection<Order>(Core.BicycleEntities.Order.ToList());
+            OrdersListView.ItemsSource = Orders;
+        }
+        private void loadMenu()
+        {
+            if (Core.AuthUsers.RoleId == 1) { AdminMenu.Visibility = Visibility.Visible; }
+        }
+        private void GoToEditWindow_Click(object sender, RoutedEventArgs e)
+        {
+            if (OrdersListView.SelectedItem != null)
+            {
+                MainWindow.MainFrame.NavigationService.Navigate(new EditOrderPage(OrdersListView.SelectedItem as Order));
+            }
+        }
+        private void GoToAddWindow_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow.MainFrame.NavigationService.Navigate(new EditOrderPage(null));
         }
     }
 }

@@ -16,20 +16,20 @@ namespace shoes
     {
         public Order()
         {
-            this.ProductOrder = new HashSet<ProductOrder>();
+            this.OrderLine = new HashSet<OrderLine>();
         }
     
         public int Id { get; set; }
-        public System.DateTime OrderDate { get; set; }
-        public System.DateTime ReceivingDate { get; set; }
-        public string PickupPointId { get; set; }
-        public string UserId { get; set; }
+        public System.DateTime OrderedDate { get; set; }
+        public System.DateTime DeliveryDate { get; set; }
+        public int PickupPoint { get; set; }
+        public int UserId { get; set; }
         public int Code { get; set; }
-        public string StatusId { get; set; }
+        public int Status { get; set; }
     
-        public virtual PickupPoint PickupPoint { get; set; }
-        public virtual Status Status { get; set; }
+        public virtual OrderStatus OrderStatus { get; set; }
+        public virtual PickupPoint PickupPoint1 { get; set; }
         public virtual User User { get; set; }
-        public virtual ICollection<ProductOrder> ProductOrder { get; set; }
+        public virtual ICollection<OrderLine> OrderLine { get; set; }
     }
 }

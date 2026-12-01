@@ -12,14 +12,14 @@ namespace shoes
     using System;
     using System.Collections.Generic;
     
-    public partial class ProductCategory
+    public partial class Category
     {
-        public ProductCategory()
+        public Category()
         {
             this.Product = new HashSet<Product>();
         }
     
-        public string id { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
     
         public virtual ICollection<Product> Product { get; set; }

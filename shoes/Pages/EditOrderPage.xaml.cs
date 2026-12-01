@@ -20,9 +20,97 @@ namespace shoes.Pages
     /// </summary>
     public partial class EditOrderPage : Page
     {
-        public EditOrderPage()
+        private Order CurrentOrder;
+        public EditOrderPage(Order order = null)
         {
             InitializeComponent();
+            CurrentOrder = order;
+            if (CurrentOrder != null)
+            {
+                //LoadOrderData();
+                BtnAdd.Visibility = Visibility.Collapsed;
+                BtnSave.Visibility = Visibility.Visible;
+                BtnDelete.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                BtnAdd.Visibility = Visibility.Visible;
+                BtnSave.Visibility = Visibility.Collapsed;
+                BtnDelete.Visibility = Visibility.Collapsed;
+            }
         }
+        private void LoadComboBoxes()
+        {
+            CmbStatatus.ItemsSource = Core.BicycleEntities.Category.ToList();
+            CmbDeviveryPoint.ItemsSource = Core.BicycleEntities.Manufacturer.ToList();
+        }
+        /*
+        private void LoadOrderData()
+        {
+            Article.Text = CurrentOrder.Art;
+            CmbStatatus.SelectedValue = CurrentOrder.OrderStatusID;
+            CmbDeviveryPoint.SelectedValue = CurrentOrder.DeliveryPoint;
+            OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
+            DiliveryDatePicker.SelectedDate = CurrentOrder.DeliveryDate;
+        }
+        private bool ValidateForm()
+        {
+            if (Article.Text.Length < 50)
+            {
+                MessageBox.Show("Артикль должен быит меньше 50 символов.");
+                return false;
+            }
+            return true;
+        }
+        private void SaveProductToDb(bool isAdding)
+        {
+            if (!ValidateForm()) return;
+            if (isAdding)
+            {
+                CurrentOrder = new Orders();
+                Core.BicycleEntities.Orders.Add(CurrentOrder);
+            }
+            CurrentOrder.article = Article.Text;
+            CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
+            CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate;
+            CurrentOrder.OrderStatusID = CmbStatatus.SelectedValue as int? ?? 0;
+            CurrentOrder.DeliveryPointID = CmbDeviveryPoint.SelectedValue as int? ?? 0;
+        }
+        private void BtnAdd_Click(object sender, RoutedEventArgs e)
+        {
+            SaveProductToDb(true);
+        }
+
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        {
+            SaveProductToDb(false);
+        }
+
+        private void BtnDelete_Click(object sender, RoutedEventArgs e)
+        {
+            if (CurrentOrder == null) return;
+            if (MessageBox.Show("Вы уверены, что хотите удалить заказ?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    Core.BicycleEntities.Orders.Remove(CurrentOrder);
+                    Core.BicycleEntities.SaveChanges();
+                    MessageBox.Show("Товар удален.");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка удаления: {ex.Message}");
+                }
+            }
+        }
+
+        private void BtnClear_Click(object sender, RoutedEventArgs e)
+        {
+            Article.Clear();
+            CmbStatatus.SelectedIndex = -1;
+            CmbDeviveryPoint.SelectedIndex = -1;
+            OrderDatePicker.SelectedDate = DateTime.Now;
+            DiliveryDatePicker.SelectedDate = DateTime.Now;
+        }*/
     }
 }

@@ -26,7 +26,7 @@
         <TextBox Name="loginText" Grid.Column="1" Grid.Row="2"/>
         <Label Content="Пароль" Grid.Column="1" Grid.Row="3"/>
         <PasswordBox Name="passwordText" Grid.Column="1" Grid.Row="4"/>
-        <Button Name="EnterBtn" Content="Вход" Grid.Column="1" Grid.Row="5"></Button>
+        <Button Name="EnterBtn" Content="Вход" Grid.Column="1" Grid.Row="5" Click="EnterBtn_Click"></Button>
     </Grid>
 </Page>
 

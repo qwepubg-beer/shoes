@@ -8,6 +8,7 @@ namespace shoes
 {
     internal class Core
     {
-        public static shoesEntities entities = new shoesEntities();
+        public static FootwearDbEntities BicycleEntities = new FootwearDbEntities();
+        public static User AuthUsers = null;
     }
 }

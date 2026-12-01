@@ -19,8 +19,8 @@ namespace shoes
             this.Order = new HashSet<Order>();
         }
     
-        public string Id { get; set; }
-        public string Address { get; set; }
+        public int Id { get; set; }
+        public string Name { get; set; }
     
         public virtual ICollection<Order> Order { get; set; }
     }

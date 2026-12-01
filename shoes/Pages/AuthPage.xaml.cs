@@ -12,7 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-
+using static shoes.MessedgeHelper;
 namespace shoes.Pages
 {
     /// <summary>
@@ -20,9 +20,42 @@ namespace shoes.Pages
     /// </summary>
     public partial class AuthPage : Page
     {
+        MainWindow MainWindow = Application.Current.MainWindow as MainWindow;
         public AuthPage()
         {
             InitializeComponent();
+        }
+        private bool Enter(string login, string password)
+        {
+            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+            {
+                ShowWarning("Введите логин или пароль");
+                return false;
+            }
+            var user = Core.BicycleEntities.User.AsNoTracking().FirstOrDefault(u => u.Login == login && u.Password == password);
+            if (user == null)
+            {
+                ShowWarning("Пользователь с такими данными не найден!");
+                return false;
+            }
+            else
+            {
+                Core.AuthUsers = user;
+                return true;
+            }
+        }
+
+        private void EnterBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (Enter(loginText.Text, passwordText.Password))
+            {
+                MainWindow.showMenu();
+            }
+        }
+
+        private void EnterBtn_Click_1(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

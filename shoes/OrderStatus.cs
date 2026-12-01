@@ -12,14 +12,14 @@ namespace shoes
     using System;
     using System.Collections.Generic;
     
-    public partial class Status
+    public partial class OrderStatus
     {
-        public Status()
+        public OrderStatus()
         {
             this.Order = new HashSet<Order>();
         }
     
-        public string Id { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
     
         public virtual ICollection<Order> Order { get; set; }

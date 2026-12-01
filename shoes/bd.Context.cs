@@ -13,10 +13,10 @@ namespace shoes
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class shoesEntities : DbContext
+    public partial class FootwearDbEntities : DbContext
     {
-        public shoesEntities()
-            : base("name=shoesEntities")
+        public FootwearDbEntities()
+            : base("name=FootwearDbEntities")
         {
         }
     
@@ -25,14 +25,14 @@ namespace shoes
             throw new UnintentionalCodeFirstException();
         }
     
+        public DbSet<Category> Category { get; set; }
         public DbSet<Manufacturer> Manufacturer { get; set; }
         public DbSet<Order> Order { get; set; }
+        public DbSet<OrderLine> OrderLine { get; set; }
+        public DbSet<OrderStatus> OrderStatus { get; set; }
         public DbSet<PickupPoint> PickupPoint { get; set; }
         public DbSet<Product> Product { get; set; }
-        public DbSet<ProductCategory> ProductCategory { get; set; }
-        public DbSet<ProductOrder> ProductOrder { get; set; }
         public DbSet<Role> Role { get; set; }
-        public DbSet<Status> Status { get; set; }
         public DbSet<Supplier> Supplier { get; set; }
         public DbSet<sysdiagrams> sysdiagrams { get; set; }
         public DbSet<User> User { get; set; }

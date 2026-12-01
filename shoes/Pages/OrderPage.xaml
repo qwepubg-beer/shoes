@@ -20,8 +20,8 @@
                 <ColumnDefinition Width="1*"/>
                 <ColumnDefinition Width="1*"/>
             </Grid.ColumnDefinitions>
-            <Button Name="GoToEditWindow" Grid.Column="3" Content="Изменить" />
-            <Button Name="GoToAddWindow"  Grid.Column="4" Content="Добавить" />
+            <Button Name="GoToEditWindow" Click="GoToEditWindow_Click" Grid.Column="3" Content="Изменить" />
+            <Button Name="GoToAddWindow" Click="GoToAddWindow_Click" Grid.Column="4" Content="Добавить" />
         </Grid>
         <ListView Name="OrdersListView" HorizontalContentAlignment="Stretch" Grid.Row="1" Margin="0,5">
             <ListView.ItemTemplate>
@@ -30,25 +30,20 @@
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="auto"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Width="130" Height="100" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <Grid>
-                                    <Image Source="{Binding ProductImagePath}" Stretch="Uniform" MaxHeight="200" MaxWidth="300"/>
-                                </Grid>
-                            </Border>
-                            <StackPanel Grid.Column="1" Margin="15,0,15,0" VerticalAlignment="Center">
-                                <TextBlock Margin="0,2"><Run Text="Артикул заказа: "/><Run Text="{Binding Id}"/></TextBlock>
-                                <TextBlock Margin="0,2"><Run Text="Статус заказа: "/><Run Text="{Binding Order_Status.Name}"/>
+                            <StackPanel Grid.Column="0" Margin="15,0,15,0" VerticalAlignment="Center">
+                                <TextBlock Margin="0,2"><Run Text="Артикул заказа: "/><Run Text="{Binding Article}"/></TextBlock>
+                                <TextBlock Margin="0,2"><Run Text="Статус заказа: "/><Run Text="{Binding Status.Name}"/>
                                 </TextBlock>
-                                <TextBlock Margin="0,2"><Run Text="Адрес пункта выдачи заказа: "/><Run Text="{Binding DeliveryPoint.Name}"/></TextBlock>
+                                <TextBlock Margin="0,2"><Run Text="Адрес пункта выдачи заказа: "/><Run Text="{Binding PickUpPoint.Name}"/></TextBlock>
                                 <TextBlock Margin="0,2"><Run Text="Дата заказа: "/><Run Text="{Binding OrderDate, StringFormat={}{0:dd MMMM yyyy 'г.'}}"/>
                                 </TextBlock>
                             </StackPanel>
-                            <Border Grid.Column="2" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10,0,0,0">
+                            <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10,0,0,0">
                                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                     <TextBlock Text="Дата доставки" HorizontalAlignment="Center" FontSize="11" TextWrapping="Wrap"/>
-                                    <TextBlock Text="{Binding Discount, StringFormat={}{0}%}" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding DeliveryDate, StringFormat={}{0:dd MMMM yyyy 'г.'}}" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold"/>
                                 </StackPanel>
                             </Border>
                         </Grid>

@@ -11,29 +11,112 @@ namespace shoes
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.IO;
+    using System.Windows;
+    using System.Windows.Media;
+
     public partial class Product
     {
         public Product()
         {
-            this.ProductOrder = new HashSet<ProductOrder>();
+            this.OrderLine = new HashSet<OrderLine>();
         }
     
-        public string Id { get; set; }
-        public string Name { get; set; }
-        public string Measuring { get; set; }
-        public decimal Price { get; set; }
-        public string SupplierId { get; set; }
-        public string ManufacturerId { get; set; }
-        public string CategoryId { get; set; }
-        public int ActualDiscount { get; set; }
-        public int Remainings { get; set; }
+        public string Art { get; set; }
+        public int CategoryId { get; set; }
+        public string MeasuringUnit { get; set; }
+        public double Price { get; set; }
+        public int SupplierId { get; set; }
+        public int ManufacturerId { get; set; }
+        public bool Sex { get; set; }
+        public int Discount { get; set; }
+        public int Remains { get; set; }
         public string Description { get; set; }
-        public string Image { get; set; }
-    
+        public string Photo { get; set; }
+        public int Id { get; set; }
+        public bool IsActive { get; set; }
+        public string Name => Sex ? "Женская обувь" : "Мужская обувь";
+        private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0x7F, 0xFF, 0x00));
+        private static readonly Brush OutOfStockBrush = Brushes.LightBlue;
+        public bool IsOutOfStock => Remains <= 0;
+        public bool HasDiscount => Discount > 0;
+        public bool HasHighDiscount => Discount > 15;
+        public double FinalPrice
+        {
+            get
+            {
+                if (!HasDiscount) return Price;
+                return Price * (1.0 - Discount / 100.0);
+            }
+        }
+        public Brush RowBackground
+        {
+            get
+            {
+                if (IsOutOfStock) return OutOfStockBrush;
+                if (HasHighDiscount) return HighDiscountBrush;
+                return Brushes.Transparent;
+            }
+        }
+        public string ImageP
+        {
+            get
+            {
+                string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+                if (string.IsNullOrWhiteSpace(Photo))
+                    return Path.Combine(baseDir, "Images", "picture.png");
+                string relativePath = Photo.TrimStart('\\', '/');
+                string fullPath = Path.Combine(baseDir, "Images", relativePath);
+                return File.Exists(fullPath) ? fullPath : Path.Combine(baseDir, "Images", "picture.png");
+            }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value) || !File.Exists(value))
+                    return;
+                try
+                {
+                    string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+                    string productsFolder = Path.Combine(baseDir, "products");
+                    if (!Directory.Exists(productsFolder))
+                        Directory.CreateDirectory(productsFolder);
+                    if (!string.IsNullOrWhiteSpace(Photo))
+                    {
+                        string oldFileName = Path.GetFileName(Photo);
+                        if (oldFileName != "picture.png")
+                        {
+                            string oldFullPath = Path.Combine(baseDir, Photo.TrimStart('\\', '/'));
+                            if (File.Exists(oldFullPath))
+                            {
+                                try
+                                {
+                                    File.Delete(oldFullPath);
+                                }
+                                catch (IOException)
+                                {
+                                }
+                            }
+                        }
+                    }
+                    string extension = Path.GetExtension(value);
+                    if (string.IsNullOrEmpty(extension)) extension = ".png";
+                    string newFileName = $"{Guid.NewGuid()}{extension}";
+                    string destinationPath = Path.Combine(productsFolder, newFileName);
+                    File.Copy(value, destinationPath, true);
+                    Photo = $"{newFileName}";
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при сохранении изображения: {ex.Message}");
+                }
+            }
+        }
+        static Product()
+        {
+            HighDiscountBrush.Freeze();
+        }
+        public virtual Category Category { get; set; }
         public virtual Manufacturer Manufacturer { get; set; }
-        public virtual ProductCategory ProductCategory { get; set; }
+        public virtual ICollection<OrderLine> OrderLine { get; set; }
         public virtual Supplier Supplier { get; set; }
-        public virtual ICollection<ProductOrder> ProductOrder { get; set; }
     }
 }
