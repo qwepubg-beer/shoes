@@ -22,13 +22,12 @@ namespace shoes.Pages
     public partial class EditProductPage : Page
     {
         private Product CurrentProduct;
-        private string OldImagePath = null;
-        private string TempNewImagePath = null;
         private bool isDirty = false;
         public EditProductPage(Product product = null)
         {
             InitializeComponent();
             CurrentProduct = product;
+            DataContext = product;           
             LoadComboBoxes();
 
             if (CurrentProduct != null)
@@ -68,7 +67,6 @@ namespace shoes.Pages
             TxtDiscount.Text = CurrentProduct.Discount.ToString();
             ChkIsActive.IsChecked = CurrentProduct.IsActive;
             TxtQuantity.Text = CurrentProduct.Remains.ToString();
-            OldImagePath = CurrentProduct.ImageP;
         }
         private bool ValidateForm()
         {
@@ -121,6 +119,7 @@ namespace shoes.Pages
             {
                 CurrentProduct = new Product();
                 Core.BicycleEntities.Product.Add(CurrentProduct);
+                BtnClear.Visibility = Visibility.Visible;
             }
             CurrentProduct.Description = TxtDescription.Text;
             CurrentProduct.Sex = CmbSex.SelectedIndex == 0 ? false:true;
@@ -132,26 +131,6 @@ namespace shoes.Pages
             CurrentProduct.MeasuringUnit = TxtUnit.Text;
             CurrentProduct.Discount = int.Parse(TxtDiscount.Text.Replace(".", ","));
             CurrentProduct.IsActive = ChkIsActive.IsChecked ?? false;
-            if (TempNewImagePath != null)
-            {
-                if (!string.IsNullOrEmpty(OldImagePath) && OldImagePath != "picture.png")
-                {
-                    string oldFullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", OldImagePath);
-                    if (File.Exists(oldFullPath))
-                    {
-                        try
-                        {
-                            File.Delete(oldFullPath);
-                        }
-                        catch (Exception ex)
-                        {
-                            ShowError($"Ошибка сохранения: {ex.Message}");
-                        }
-                    }
-                }
-                CurrentProduct.Photo = TempNewImagePath;
-            }
-
             try
             {
                 Core.BicycleEntities.SaveChanges();
@@ -184,7 +163,7 @@ namespace shoes.Pages
                 {
                     if (!string.IsNullOrEmpty(CurrentProduct.Photo))
                     {
-                        string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CurrentProduct.Photo);
+                        string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", Path.GetFileName(CurrentProduct.Photo));
                         if (File.Exists(imgPath)) File.Delete(imgPath);
                     }
                     Core.BicycleEntities.Product.Remove(CurrentProduct);
@@ -209,8 +188,6 @@ namespace shoes.Pages
             CmbManufactorer.SelectedIndex = -1;
             CmbSupplier.SelectedIndex = -1;
             TxtUnit.Clear();
-            ProductImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
-            TempNewImagePath = null;
         }
     }
 

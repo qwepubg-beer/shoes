@@ -1,5 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 namespace shoes
@@ -7,7 +11,7 @@ namespace shoes
     public partial class Product
     {
         public string Name => Sex ? "Женская обувь" : "Мужская обувь";
-        private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0x7F, 0xFF, 0x00));
+        private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0x2E, 0x8B, 0x57));
         private static readonly Brush OutOfStockBrush = Brushes.LightBlue;
         public bool IsOutOfStock => Remains <= 0;
         public bool HasDiscount => Discount > 0;
@@ -44,10 +48,11 @@ namespace shoes
             {
                 if (string.IsNullOrWhiteSpace(value) || !File.Exists(value))
                     return;
+
                 try
                 {
                     string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-                    string productsFolder = Path.Combine(baseDir, "products");
+                    string productsFolder = Path.Combine(baseDir, "Images");
                     if (!Directory.Exists(productsFolder))
                         Directory.CreateDirectory(productsFolder);
                     if (!string.IsNullOrWhiteSpace(Photo))
@@ -55,30 +60,49 @@ namespace shoes
                         string oldFileName = Path.GetFileName(Photo);
                         if (oldFileName != "picture.png")
                         {
-                            string oldFullPath = Path.Combine(baseDir, Photo.TrimStart('\\', '/'));
+                            string oldFullPath = Path.Combine(productsFolder, oldFileName);
                             if (File.Exists(oldFullPath))
                             {
-                                try
-                                {
-                                    File.Delete(oldFullPath);
-                                }
-                                catch (IOException)
-                                {
-                                }
+                                try { File.Delete(oldFullPath); }
+                                catch (IOException) { }
                             }
                         }
                     }
                     string extension = Path.GetExtension(value);
                     if (string.IsNullOrEmpty(extension)) extension = ".png";
                     string newFileName = $"{Guid.NewGuid()}{extension}";
-                    string destinationPath = Path.Combine(productsFolder, newFileName);
-                    File.Copy(value, destinationPath, true);
-                    Photo = $"{newFileName}";
+                    File.Copy(value, Path.Combine(productsFolder, newFileName), true);
+
+                    Photo = newFileName;
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка при сохранении изображения: {ex.Message}");
+                    MessageBox.Show($"Ошибка: {ex.Message}");
                 }
+            }
+        }
+
+    }
+    public partial class Order
+    {
+        public string Article
+        {
+            get
+            {
+                var orderLines = Core.FootwearEntities.OrderLine
+                    .Where(a => a.OrderId == Id)
+                    .Include(a => a.Product)
+                    .ToList();
+
+                if (!orderLines.Any())
+                    return string.Empty;
+                List<string> resultList = new List<string>();
+                foreach (var line in orderLines)
+                {
+                    string productName = line.Product != null ? line.Product.Art : "AAAAA";
+                    resultList.Add($"{productName},{line.Count}");
+                }
+                return string.Join(", ", resultList);
             }
         }
     }

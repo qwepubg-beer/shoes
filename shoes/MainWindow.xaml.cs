@@ -79,7 +79,7 @@ namespace shoes
         }
         private void Order_Click(object sender, RoutedEventArgs e)
         {
-            if(MainFrame.NavigationService.CanGoBack) {MainFrame.NavigationService.GoBack();}
+            MainFrame.NavigationService.Navigate(new OrderPage());
         }
 
         private void Product_Click(object sender, RoutedEventArgs e)

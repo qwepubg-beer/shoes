@@ -11,10 +11,7 @@ namespace shoes
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
-    using System.Windows;
-    using System.Windows.Media;
-
+    
     public partial class Product
     {
         public Product()
@@ -35,6 +32,7 @@ namespace shoes
         public string Photo { get; set; }
         public int Id { get; set; }
         public bool IsActive { get; set; }
+    
         public virtual Category Category { get; set; }
         public virtual Manufacturer Manufacturer { get; set; }
         public virtual ICollection<OrderLine> OrderLine { get; set; }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -24,10 +25,11 @@ namespace shoes.Pages
         public EditOrderPage(Order order = null)
         {
             InitializeComponent();
+            LoadComboBoxes();
             CurrentOrder = order;
             if (CurrentOrder != null)
             {
-                //LoadOrderData();
+                LoadOrderData();
                 BtnAdd.Visibility = Visibility.Collapsed;
                 BtnSave.Visibility = Visibility.Visible;
                 BtnDelete.Visibility = Visibility.Visible;
@@ -38,42 +40,31 @@ namespace shoes.Pages
                 BtnSave.Visibility = Visibility.Collapsed;
                 BtnDelete.Visibility = Visibility.Collapsed;
             }
-        }
+        }      
         private void LoadComboBoxes()
         {
-            CmbStatatus.ItemsSource = Core.BicycleEntities.Category.ToList();
-            CmbDeviveryPoint.ItemsSource = Core.BicycleEntities.Manufacturer.ToList();
+            CmbStatatus.ItemsSource = Core.FootwearEntities.OrderStatus.ToList();
+            CmbDeviveryPoint.ItemsSource = Core.FootwearEntities.PickupPoint.ToList();
         }       
         private void LoadOrderData()
         {
-            Article.Text = CurrentOrder.;
-            CmbStatatus.SelectedValue = CurrentOrder.OrderStatusID;
-            CmbDeviveryPoint.SelectedValue = CurrentOrder.DeliveryPoint;
-            OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
+            Article.Text = CurrentOrder.Article;
+            CmbStatatus.SelectedValue = CurrentOrder.Status;
+            CmbDeviveryPoint.SelectedValue = CurrentOrder.PickupPoint;
+            OrderDatePicker.SelectedDate = CurrentOrder.OrderedDate;
             DiliveryDatePicker.SelectedDate = CurrentOrder.DeliveryDate;
-        }
-        private bool ValidateForm()
-        {
-            if (Article.Text.Length < 50)
-            {
-                MessageBox.Show("Артикль должен быит меньше 50 символов.");
-                return false;
-            }
-            return true;
         }
         private void SaveProductToDb(bool isAdding)
         {
-            if (!ValidateForm()) return;
             if (isAdding)
             {
                 CurrentOrder = new Order();
-                Core.BicycleEntities.Order.Add(CurrentOrder);
+                Core.FootwearEntities.Order.Add(CurrentOrder);
             }
-            CurrentOrder.article = Article.Text;
-            CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
-            CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate;
-            CurrentOrder.OrderStatusID = CmbStatatus.SelectedValue as int? ?? 0;
-            CurrentOrder.DeliveryPointID = CmbDeviveryPoint.SelectedValue as int? ?? 0;
+            CurrentOrder.OrderedDate = CurrentOrder.OrderedDate = OrderDatePicker.SelectedDate ?? DateTime.Now; 
+            CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate ?? DateTime.Now;
+            CurrentOrder.Status = CmbStatatus.SelectedValue as int? ?? 0;
+            CurrentOrder.PickupPoint = CmbDeviveryPoint.SelectedValue as int? ?? 0;
         }
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
@@ -92,8 +83,8 @@ namespace shoes.Pages
             {
                 try
                 {
-                    Core.BicycleEntities.Order.Remove(CurrentOrder);
-                    Core.BicycleEntities.SaveChanges();
+                    Core.FootwearEntities.Order.Remove(CurrentOrder);
+                    Core.FootwearEntities.SaveChanges();
                     MessageBox.Show("Товар удален.");
                 }
                 catch (Exception ex)
