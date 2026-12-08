@@ -110,7 +110,11 @@ namespace shoes.Pages
                 ProductImage.Source = new BitmapImage(new Uri(CurrentProduct.ImageP, UriKind.Absolute));
             }
         }
-        private void SaveProductToDb(bool isAdding)
+        /// <summary>
+        /// Добавление/изменения товара в базу данных
+        /// </summary>
+        /// <param name="isAdding"></param>
+        private void SaveProductToDb(bool isAdding) 
         {
             if (!ValidateForm()) return;
             if (isAdding)

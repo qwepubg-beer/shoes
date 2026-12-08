@@ -27,8 +27,6 @@
                 <ComboBoxItem Content="Цена возрастание"></ComboBoxItem>
                 <ComboBoxItem Content="Количество убывание"></ComboBoxItem>
                 <ComboBoxItem Content="Количество возрастание"></ComboBoxItem>
-                <ComboBoxItem Content="Скидка убывание"></ComboBoxItem>
-                <ComboBoxItem Content="Скидка возрастание"></ComboBoxItem>
             </ComboBox>
             <Button Name="GoToEditWindow" Click="GoToEditPage_Click" Grid.Column="3" Content="Изменить" Visibility="Collapsed"/>
             <Button Name="GoToAddWindow" Click="GoToAddWindow_Click" Grid.Column="4" Content="Добавить" Visibility="Collapsed"/>

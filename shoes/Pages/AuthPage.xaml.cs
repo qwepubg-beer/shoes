@@ -25,6 +25,12 @@ namespace shoes.Pages
         {
             InitializeComponent();
         }
+        /// <summary>
+        /// Вход в приложение
+        /// </summary>
+        /// <param name="login"></param>
+        /// <param name="password"></param>
+        /// <returns>Результат операции в булево</returns>
         private bool Enter(string login, string password)
         {
             if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))

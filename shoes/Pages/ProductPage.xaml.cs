@@ -90,12 +90,6 @@ namespace shoes.Pages
                 case 3:
                     query = query.OrderBy(p => p.Remains);
                     break;
-                case 4:
-                    query = query.OrderByDescending(p => p.Discount);
-                    break;
-                case 5:
-                    query = query.OrderBy(p => p.Discount);
-                    break;
             }
             ProductsListView.ItemsSource = query.ToList();
         }
