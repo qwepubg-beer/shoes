@@ -52,10 +52,5 @@ namespace shoes.Pages
                 MainWindow.showMenu();
             }
         }
-
-        private void EnterBtn_Click_1(object sender, RoutedEventArgs e)
-        {
-
-        }
     }
 }

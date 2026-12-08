@@ -110,6 +110,7 @@
     <Compile Include="Role.cs">
       <DependentUpon>Bd.tt</DependentUpon>
     </Compile>
+    <Compile Include="Services\Addition.cs" />
     <Compile Include="Supplier.cs">
       <DependentUpon>Bd.tt</DependentUpon>
     </Compile>

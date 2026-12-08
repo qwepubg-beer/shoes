@@ -43,11 +43,10 @@ namespace shoes.Pages
         {
             CmbStatatus.ItemsSource = Core.BicycleEntities.Category.ToList();
             CmbDeviveryPoint.ItemsSource = Core.BicycleEntities.Manufacturer.ToList();
-        }
-        /*
+        }       
         private void LoadOrderData()
         {
-            Article.Text = CurrentOrder.Art;
+            Article.Text = CurrentOrder.;
             CmbStatatus.SelectedValue = CurrentOrder.OrderStatusID;
             CmbDeviveryPoint.SelectedValue = CurrentOrder.DeliveryPoint;
             OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
@@ -67,8 +66,8 @@ namespace shoes.Pages
             if (!ValidateForm()) return;
             if (isAdding)
             {
-                CurrentOrder = new Orders();
-                Core.BicycleEntities.Orders.Add(CurrentOrder);
+                CurrentOrder = new Order();
+                Core.BicycleEntities.Order.Add(CurrentOrder);
             }
             CurrentOrder.article = Article.Text;
             CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
@@ -93,7 +92,7 @@ namespace shoes.Pages
             {
                 try
                 {
-                    Core.BicycleEntities.Orders.Remove(CurrentOrder);
+                    Core.BicycleEntities.Order.Remove(CurrentOrder);
                     Core.BicycleEntities.SaveChanges();
                     MessageBox.Show("Товар удален.");
                 }
@@ -103,7 +102,6 @@ namespace shoes.Pages
                 }
             }
         }
-
         private void BtnClear_Click(object sender, RoutedEventArgs e)
         {
             Article.Clear();
@@ -111,6 +109,6 @@ namespace shoes.Pages
             CmbDeviveryPoint.SelectedIndex = -1;
             OrderDatePicker.SelectedDate = DateTime.Now;
             DiliveryDatePicker.SelectedDate = DateTime.Now;
-        }*/
+        }
     }
 }
