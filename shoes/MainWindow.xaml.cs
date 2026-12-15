@@ -72,11 +72,6 @@ namespace shoes
             TB_UserName.Visibility = Visibility.Visible;
             Exit.Visibility = Visibility.Visible;
         }
-        private void putAwayMenu()
-        {
-            Product.Visibility = Visibility.Collapsed;
-            Order.Visibility = Visibility.Collapsed;
-        }
         private void Order_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.NavigationService.Navigate(new OrderPage());
@@ -96,25 +91,6 @@ namespace shoes
             var result = MessageBox.Show("Закрыть приложение?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result == MessageBoxResult.Yes)
                 this.Close();
-        }
-        private void Exit_Click(object sender, RoutedEventArgs e)
-        {
-            var result = MessageBox.Show("Выйти из аккаунта?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (result == MessageBoxResult.Yes)
-            {
-                if (Core.AuthUsers is null)
-                {
-                    MainFrame.NavigationService.Navigate(new AuthPage());
-                }
-                else
-                {
-                    Core.AuthUsers = null;
-                    putAwayMenu();
-                    TB_UserName.Visibility = Visibility.Collapsed;
-                    Exit.Visibility = Visibility.Collapsed;
-                    MainFrame.NavigationService.Navigate(new AuthPage());
-                }
-            }
-        }
+        }  
     }
 }

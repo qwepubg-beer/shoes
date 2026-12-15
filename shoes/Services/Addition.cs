@@ -93,7 +93,6 @@ namespace shoes
                     .Where(a => a.OrderId == Id)
                     .Include(a => a.Product)
                     .ToList();
-
                 if (!orderLines.Any())
                     return string.Empty;
                 List<string> resultList = new List<string>();

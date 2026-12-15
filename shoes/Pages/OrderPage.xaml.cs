@@ -31,7 +31,7 @@ namespace shoes.Pages
         }
         private void load()
         {
-            Orders = new ObservableCollection<Order>(Core.BicycleEntities.Order.ToList());
+            Orders = new ObservableCollection<Order>(Core.FootwearEntities.Order.ToList());
             OrdersListView.ItemsSource = Orders;
         }
         private void loadMenu()

@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using static shoes.MessedgeHelper;
+using static shoes.Services.Function;
 namespace shoes.Pages
 {
     /// <summary>
@@ -24,6 +25,7 @@ namespace shoes.Pages
         public AuthPage()
         {
             InitializeComponent();
+            //MessageBox.Show($"{BestProduct().Id}");
         }
         /// <summary>
         /// Вход в приложение
@@ -38,7 +40,7 @@ namespace shoes.Pages
                 ShowWarning("Введите логин или пароль");
                 return false;
             }
-            var user = Core.BicycleEntities.User.AsNoTracking().FirstOrDefault(u => u.Login == login && u.Password == password);
+            var user = Core.FootwearEntities.User.AsNoTracking().FirstOrDefault(u => u.Login == login && u.Password == password);
             if (user == null)
             {
                 ShowWarning("Пользователь с такими данными не найден!");

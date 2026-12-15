@@ -34,7 +34,7 @@ namespace shoes.Pages
         {
             if (Core.AuthUsers != null)
             {
-                AdminMenu.Visibility = Visibility.Visible;
+                if (Core.AuthUsers.RoleId!=3) { AdminMenu.Visibility = Visibility.Visible; }
                 if (Core.AuthUsers.RoleId == 1) { GoToAddWindow.Visibility = Visibility.Visible; GoToEditWindow.Visibility = Visibility.Visible; }
             }
             else
@@ -48,9 +48,9 @@ namespace shoes.Pages
         private void load()
         {
             Products = new ObservableCollection<Product>(
-                Core.BicycleEntities.Product.Where(a => a.IsActive).ToList());
+                Core.FootwearEntities.Product.Where(a => a.IsActive).ToList());
             Suppliers = new ObservableCollection<Supplier>(
-                Core.BicycleEntities.Supplier.ToList());
+                Core.FootwearEntities.Supplier.ToList());
             Suppliers.Insert(0, new Supplier
             {
                 Id = 0,

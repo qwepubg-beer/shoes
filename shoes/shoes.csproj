@@ -111,6 +111,7 @@
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Services\Addition.cs" />
+    <Compile Include="Services\Function.cs" />
     <Compile Include="Supplier.cs">
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
@@ -217,6 +218,7 @@
       <DependentUpon>bd.edmx</DependentUpon>
       <LastGenOutput>bd.cs</LastGenOutput>
     </Content>
+    <Content Include="db\foot.sql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

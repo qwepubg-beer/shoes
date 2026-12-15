@@ -50,9 +50,9 @@ namespace shoes.Pages
         }
         private void LoadComboBoxes()
         {
-            CmbCategory.ItemsSource = Core.BicycleEntities.Category.ToList();
-            CmbManufactorer.ItemsSource = Core.BicycleEntities.Manufacturer.ToList();
-            CmbSupplier.ItemsSource = Core.BicycleEntities.Supplier.ToList();
+            CmbCategory.ItemsSource = Core.FootwearEntities.Category.ToList();
+            CmbManufactorer.ItemsSource = Core.FootwearEntities.Manufacturer.ToList();
+            CmbSupplier.ItemsSource = Core.FootwearEntities.Supplier.ToList();
         }
         private void LoadProductData()
         {
@@ -67,6 +67,7 @@ namespace shoes.Pages
             TxtDiscount.Text = CurrentProduct.Discount.ToString();
             ChkIsActive.IsChecked = CurrentProduct.IsActive;
             TxtQuantity.Text = CurrentProduct.Remains.ToString();
+            ProductImage.Source = new BitmapImage(new Uri($"{CurrentProduct.ImageP}"));
         }
         private bool ValidateForm()
         {
@@ -118,7 +119,7 @@ namespace shoes.Pages
             if (isAdding)
             {
                 CurrentProduct = new Product();
-                Core.BicycleEntities.Product.Add(CurrentProduct);
+                Core.FootwearEntities.Product.Add(CurrentProduct);
                 BtnClear.Visibility = Visibility.Visible;
             }
             CurrentProduct.Description = TxtDescription.Text;
@@ -131,9 +132,10 @@ namespace shoes.Pages
             CurrentProduct.MeasuringUnit = TxtUnit.Text;
             CurrentProduct.Discount = int.Parse(TxtDiscount.Text.Replace(".", ","));
             CurrentProduct.IsActive = ChkIsActive.IsChecked ?? false;
+            CurrentProduct.Art = "";
             try
             {
-                Core.BicycleEntities.SaveChanges();
+                Core.FootwearEntities.SaveChanges();
                 ShowInfo("Данные успешно сохранены!");
             }
             catch (Exception ex)
@@ -166,8 +168,8 @@ namespace shoes.Pages
                         string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", Path.GetFileName(CurrentProduct.Photo));
                         if (File.Exists(imgPath)) File.Delete(imgPath);
                     }
-                    Core.BicycleEntities.Product.Remove(CurrentProduct);
-                    Core.BicycleEntities.SaveChanges();
+                    Core.FootwearEntities.Product.Remove(CurrentProduct);
+                    Core.FootwearEntities.SaveChanges();
                     ShowInfo("Товар удален.");
                 }
                 catch (Exception ex)
@@ -187,6 +189,7 @@ namespace shoes.Pages
             CmbCategory.SelectedIndex = -1;
             CmbManufactorer.SelectedIndex = -1;
             CmbSupplier.SelectedIndex = -1;
+            ProductImage.Source = new BitmapImage(new Uri(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "picture.png")));
             TxtUnit.Clear();
         }
     }

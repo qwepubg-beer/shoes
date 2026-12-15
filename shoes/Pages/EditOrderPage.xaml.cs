@@ -65,6 +65,7 @@ namespace shoes.Pages
             CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate ?? DateTime.Now;
             CurrentOrder.Status = CmbStatatus.SelectedValue as int? ?? 0;
             CurrentOrder.PickupPoint = CmbDeviveryPoint.SelectedValue as int? ?? 0;
+            CurrentOrder.Code = CurrentOrder.Id*100 + CurrentOrder.PickupPoint1.Id*10;
         }
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
